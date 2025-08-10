@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday PREMSRIDEV</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Roboto', sans-serif;
+        background: radial-gradient(circle at top, #001133, #000);
+        color: #fff;
+        overflow-x: hidden;
+        text-align: center;
+        scroll-behavior: smooth;
+    }
+    section {
+        padding: 60px 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3em;
+        margin-bottom: 10px;
+    }
+    h2 {
+        font-size: 2em;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+    .cake {
+        width: 200px;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    /* Slideshow */
+    .slideshow {
+        perspective: 1000px;
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+        margin-top: 30px;
+    }
+    .slide {
+        position: absolute;
+        width: 100%;
+        border-radius: 15px;
+        opacity: 0;
+        transform: rotateY(90deg) scale(0.8);
+        transition: all 1.5s ease;
+        box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+    .slide.active {
+        opacity: 1;
+        transform: rotateY(0) scale(1);
+    }
+    .slide img {
+        width: 100%;
+        display: block;
+        border-radius: 15px;
+    }
+    /* Wishes Section */
+    .wish {
+        font-size: 1.8em;
+        font-weight: bold;
+        margin: 20px 0;
+        text-shadow: 0 0 10px gold, 0 0 20px orange;
+        animation: glow 2s infinite alternate;
+        max-width: 700px;
+        line-height: 1.5em;
+    }
+    @keyframes glow {
+        from { text-shadow: 0 0 10px rgb(243, 75, 75), 0 0 20px rgb(0, 0, 0); }
+        to { text-shadow: 0 0 20px rgb(255, 100, 100), 0 0 40px rgb(0, 0, 0); }
+    }
+    #music-btn {
+        background: gold;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1em;
+        border-radius: 30px;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 0 10px gold;
+        font-weight: bold;
+    }
+    /* Canvases for animation */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+</style>
+</head>
+<body>
+
+<!-- Section 1: Title & Cake -->
+<section id="intro">
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <h2>PREMSRIDEV...</h2>
+    <img src="images/cake.jpg" alt="Cake" class="cake">
+    <button id="music-btn">▶ Play Music</button>
+    <audio id="bg-music" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" loop></audio>
+</section>
+
+<section id="stats">
+
+    <div id="life-stats" style="font-size:1.5em; font-weight:bold; margin-top:10px;"></div>
+</section>
+
+<!-- Section 2: Slideshow -->
+<section id="gallery">
+   
+    <div class="slideshow">
+        <div class="slide active"><img src="images/img1.jpg" alt="Photo 1"></div>
+        <div class="slide"><img src="images/img2.jpg" alt="Photo 2"></div>
+        <div class="slide"><img src="images/img3.jpg" alt="Photo 3"></div>
+        <div class="slide"><img src="images/img4.jpg" alt="Photo 4"></div>
+        <div class="slide"><img src="images/img5.jpg" alt="Photo 5"></div>
+        <div class="slide"><img src="images/img6.jpg" alt="Photo 2"></div>
+        <div class="slide"><img src="images/img7.jpg" alt="Photo 2"></div>
+        <div class="slide"><img src="images/img8.jpg" alt="Photo 2"></div>
+       
+    </div>
+</section>
+<section class="intro"></section>
+
+<!-- Section 3: Wishes -->
+<section id="wishes">
+    <h2>Best Wishes</h2>
+    <div class="wish">"Happy Birthday da! Un life la happiness, success, health ellam full ah vara nu heart la irundhu wish panren."</div>
+    <div class="wish">"Indha varusham un dream ellam reality aaga, un face la smile mattum thirumba pogama irukkanum."</div>
+    <div class="wish">"Ennoda best wishes always un kooda da — epovum santhosham ah irukanum!"</div>
+</section>
+
+
+<!-- Animations -->
+<canvas id="balloons"></canvas>
+<canvas id="confetti"></canvas>
+<canvas id="fireworks"></canvas>
+
+<script>
+    // Music
+    document.getElementById("music-btn").onclick = () => {
+        document.getElementById("bg-music").play();
+    };
+
+    // Slideshow Logic
+    let slides = document.querySelectorAll(".slide");
+    let idx = 0;
+    setInterval(() => {
+        slides[idx].classList.remove("active");
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add("active");
+    }, 3000);
+
+    // Balloons
+    const balloonCanvas = document.getElementById("balloons");
+    const bCtx = balloonCanvas.getContext("2d");
+    balloonCanvas.width = window.innerWidth;
+    balloonCanvas.height = window.innerHeight;
+    let balloons = Array.from({length: 15}, () => ({
+        x: Math.random() * balloonCanvas.width,
+        y: balloonCanvas.height + Math.random() * 200,
+        size: 30 + Math.random() * 20,
+        speed: 1 + Math.random(),
+        color: `hsl(${Math.random()*360}, 80%, 60%)`
+    }));
+    function drawBalloons() {
+        bCtx.clearRect(0, 0, balloonCanvas.width, balloonCanvas.height);
+        balloons.forEach(b => {
+            bCtx.beginPath();
+            bCtx.ellipse(b.x, b.y, b.size*0.6, b.size, 0, 0, Math.PI*2);
+            bCtx.fillStyle = b.color;
+            bCtx.fill();
+            b.y -= b.speed;
+            if (b.y < -50) b.y = balloonCanvas.height + 50;
+        });
+        requestAnimationFrame(drawBalloons);
+    }
+    drawBalloons();
+
+    // Confetti
+    const confettiCanvas = document.getElementById("confetti");
+    const cCtx = confettiCanvas.getContext("2d");
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    let confetti = Array.from({length: 80}, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * confettiCanvas.height,
+        r: Math.random() * 6 + 4,
+        color: `hsl(${Math.random()*360}, 100%, 50%)`,
+        speed: Math.random() * 2 + 1
+    }));
+    function drawConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confetti.forEach(cf => {
+            cCtx.beginPath();
+            cCtx.arc(cf.x, cf.y, cf.r, 0, Math.PI*2);
+            cCtx.fillStyle = cf.color;
+            cCtx.fill();
+            cf.y += cf.speed;
+            if (cf.y > confettiCanvas.height) cf.y = -10;
+        });
+        requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+
+    // Fireworks
+    const fwCanvas = document.getElementById("fireworks");
+    const fCtx = fwCanvas.getContext("2d");
+    fwCanvas.width = window.innerWidth;
+    fwCanvas.height = window.innerHeight;
+    function fireworks() {
+        let particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: fwCanvas.width/2,
+                y: fwCanvas.height/2,
+                angle: Math.random() * 2 * Math.PI,
+                speed: Math.random() * 4 + 1,
+                radius: Math.random() * 3 + 2,
+                color: `hsl(${Math.random()*360}, 100%, 50%)`,
+                life: 100
+            });
+        }
+        function animate() {
+            fCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            particles.forEach(p => {
+                p.x += Math.cos(p.angle) * p.speed;
+                p.y += Math.sin(p.angle) * p.speed;
+                p.life--;
+                fCtx.beginPath();
+                fCtx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+                fCtx.fillStyle = p.color;
+                fCtx.fill();
+            });
+            particles = particles.filter(p => p.life > 0);
+            if (particles.length) requestAnimationFrame(animate);
+        }
+        animate();
+    }
+    fireworks();
+    
+</script>
+<!-- Section 4: Life Stats -->
+
+
+<script>
+    function updateLifeStats() {
+        // SET YOUR DOB HERE (YYYY, MM-1, DD, HH, MM, SS)
+        const dob = new Date(2002, 8, 11, 10, 30, 0); // Example: 15 May 2000, 10:30 AM
+        const now = new Date();
+        let diff = now - dob;
+
+        let seconds = Math.floor(diff / 1000);
+        let minutes = Math.floor(seconds / 60);
+        let hours = Math.floor(minutes / 60);
+        let days = Math.floor(hours / 24);
+        let years = Math.floor(days / 365.25);
+        let months = Math.floor((days % 365.25) / 30.44);
+
+        seconds %= 60;
+        minutes %= 60;
+        hours %= 24;
+        days = Math.floor((now - new Date(dob.getFullYear() + years, dob.getMonth() + months, dob.getDate())) / (1000 * 60 * 60 * 24));
+
+        document.getElementById("life-stats").innerHTML =
+            `${years} Years, ${months} Months, ${days} Days, ${hours} Hours, ${minutes} Minutes, ${seconds} Seconds lived 🎉`;
+    }
+
+    setInterval(updateLifeStats, 1000);
+</script>
+<script>
+    const targetDate = new Date(2025, 7, 11, 0, 1, 0); // 11 Aug 2025 12:01 AM
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff > 0) {
+            // Time not reached yet — show loading message
+            let seconds = Math.floor(diff / 1000) % 60;
+            let minutes = Math.floor(diff / (1000 * 60)) % 60;
+            let hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            document.getElementById("life-stats").innerHTML = 
+                `<h2>🎉 Happy Birthday PREMSRIDEV... Loading...</h2>
+                 ⏳ Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            // Hide other sections until the exact time
+            document.getElementById("gallery").style.display = "none";
+            document.getElementById("wishes").style.display = "none";
+        } else {
+            // Time reached — show everything
+            document.getElementById("gallery").style.display = "block";
+            document.getElementById("wishes").style.display = "block";
+            startLifeStats();
+        }
+    }
+
+    function startLifeStats() {
+        updateLifeStats();
+        setInterval(updateLifeStats, 1000);
+    }
+
+    function updateLifeStats() {
+        const dob = new Date(2002, 8, 11, 10, 30, 0); 
+        const now = new Date();
+        let diff = now - dob;
+
+        let seconds = Math.floor(diff / 1000);
+        let minutes = Math.floor(seconds / 60);
+        let hours = Math.floor(minutes / 60);
+        let days = Math.floor(hours / 24);
+        let years = Math.floor(days / 365.25);
+        let months = Math.floor((days % 365.25) / 30.44);
+
+        seconds %= 60;
+        minutes %= 60;
+        hours %= 24;
+        days = Math.floor((now - new Date(dob.getFullYear() + years, dob.getMonth() + months, dob.getDate())) / (1000 * 60 * 60 * 24));
+
+        document.getElementById("life-stats").innerHTML =
+            `${years} Years, ${months} Months, ${days} Days, ${hours} Hours, ${minutes} Minutes, ${seconds} Seconds lived 🎉`;
+    }
+
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
